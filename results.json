@@ -1,0 +1,161 @@
+[
+  {
+    "label": "qwen2.5-7b-ollama-q4",
+    "model": "qwen2.5:7b",
+    "gpu": "Apple M5 16GB",
+    "gpu_usd_per_hour": 0.0,
+    "max_tokens": 128,
+    "levels": [
+      {
+        "concurrency": 1,
+        "requests": 64,
+        "errors": 0,
+        "wall_s": 123.99,
+        "req_per_s": 0.516,
+        "out_tokens_per_s": 23.7,
+        "lat_p50_s": 1.931,
+        "lat_p95_s": 1.991,
+        "lat_p99_s": 2.056,
+        "ttft_p50_s": 0.044,
+        "ttft_p95_s": 0.049,
+        "usd_per_1m_out_tokens": "n/a"
+      },
+      {
+        "concurrency": 8,
+        "requests": 64,
+        "errors": 0,
+        "wall_s": 124.39,
+        "req_per_s": 0.515,
+        "out_tokens_per_s": 23.7,
+        "lat_p50_s": 15.488,
+        "lat_p95_s": 15.665,
+        "lat_p99_s": 15.676,
+        "ttft_p50_s": 13.592,
+        "ttft_p95_s": 13.75,
+        "usd_per_1m_out_tokens": "n/a"
+      },
+      {
+        "concurrency": 32,
+        "requests": 64,
+        "errors": 0,
+        "wall_s": 126.89,
+        "req_per_s": 0.504,
+        "out_tokens_per_s": 23.2,
+        "lat_p50_s": 62.33,
+        "lat_p95_s": 64.552,
+        "lat_p99_s": 64.573,
+        "ttft_p50_s": 60.437,
+        "ttft_p95_s": 62.637,
+        "usd_per_1m_out_tokens": "n/a"
+      }
+    ]
+  },
+  {
+    "label": "qwen2.5-7b-ollama-q4-v2",
+    "model": "qwen2.5:7b",
+    "gpu": "Apple M5 16GB",
+    "gpu_usd_per_hour": 0.0,
+    "max_tokens": 128,
+    "levels": [
+      {
+        "concurrency": 1,
+        "requests": 32,
+        "errors": 0,
+        "mean_out_tokens": 50.6,
+        "wall_s": 96.09,
+        "req_per_s": 0.333,
+        "out_tokens_per_s": 16.9,
+        "lat_p50_s": 2.943,
+        "lat_p95_s": 3.167,
+        "lat_p99_s": 3.179,
+        "ttft_p50_s": 0.946,
+        "ttft_p95_s": 0.957,
+        "usd_per_1m_out_tokens": "n/a"
+      },
+      {
+        "concurrency": 8,
+        "requests": 32,
+        "errors": 0,
+        "mean_out_tokens": 46.6,
+        "wall_s": 92.46,
+        "req_per_s": 0.346,
+        "out_tokens_per_s": 16.1,
+        "lat_p50_s": 22.84,
+        "lat_p95_s": 23.552,
+        "lat_p99_s": 23.772,
+        "ttft_p50_s": 20.976,
+        "ttft_p95_s": 21.577,
+        "usd_per_1m_out_tokens": "n/a"
+      },
+      {
+        "concurrency": 32,
+        "requests": 32,
+        "errors": 0,
+        "mean_out_tokens": 47.7,
+        "wall_s": 95.55,
+        "req_per_s": 0.335,
+        "out_tokens_per_s": 16.0,
+        "lat_p50_s": 49.267,
+        "lat_p95_s": 90.839,
+        "lat_p99_s": 94.591,
+        "ttft_p50_s": 47.281,
+        "ttft_p95_s": 88.902,
+        "usd_per_1m_out_tokens": "n/a"
+      }
+    ]
+  },
+  {
+    "label": "qwen2.5-7b-ollama-q4-parallel4",
+    "model": "qwen2.5:7b",
+    "gpu": "Apple M5 16GB",
+    "gpu_usd_per_hour": 0.0,
+    "max_tokens": 128,
+    "levels": [
+      {
+        "concurrency": 1,
+        "requests": 32,
+        "errors": 0,
+        "mean_out_tokens": 50.6,
+        "wall_s": 70.09,
+        "req_per_s": 0.457,
+        "out_tokens_per_s": 23.1,
+        "lat_p50_s": 2.139,
+        "lat_p95_s": 2.341,
+        "lat_p99_s": 2.358,
+        "ttft_p50_s": 0.131,
+        "ttft_p95_s": 0.143,
+        "usd_per_1m_out_tokens": "n/a"
+      },
+      {
+        "concurrency": 8,
+        "requests": 32,
+        "errors": 0,
+        "mean_out_tokens": 46.7,
+        "wall_s": 65.82,
+        "req_per_s": 0.486,
+        "out_tokens_per_s": 22.7,
+        "lat_p50_s": 16.058,
+        "lat_p95_s": 17.248,
+        "lat_p99_s": 17.351,
+        "ttft_p50_s": 14.161,
+        "ttft_p95_s": 15.255,
+        "usd_per_1m_out_tokens": "n/a"
+      },
+      {
+        "concurrency": 32,
+        "requests": 32,
+        "errors": 0,
+        "mean_out_tokens": 47.8,
+        "wall_s": 66.64,
+        "req_per_s": 0.48,
+        "out_tokens_per_s": 22.9,
+        "lat_p50_s": 34.437,
+        "lat_p95_s": 63.46,
+        "lat_p99_s": 65.997,
+        "ttft_p50_s": 32.464,
+        "ttft_p95_s": 61.514,
+        "usd_per_1m_out_tokens": "n/a"
+      }
+    ]
+  }
+]
