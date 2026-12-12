@@ -48,7 +48,8 @@
         "ttft_p95_s": 62.637,
         "usd_per_1m_out_tokens": "n/a"
       }
-    ]
+    ],
+    "note": "SUPERSEDED: identical prompt every request, so Ollama reused its prefix cache (TTFT unrealistically low). Kept for transparency; use the -v2 and -parallel4 runs."
   },
   {
     "label": "qwen2.5-7b-ollama-q4-v2",
