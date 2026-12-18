@@ -61,3 +61,86 @@ python bench.py --model mlx-community/Qwen2.5-7B-Instruct-8bit --label qwen2.5-7
 ```
 Cost column shows n/a for owned hardware. Label these results as laptop MLX numbers, not vLLM or datacentre GPU numbers.
 Close other apps and keep the laptop plugged in; thermal throttling changes results, so note it.
+
+## Data source and retrieval
+
+There is no external dataset. The prompt is synthetic: a fixed instruction
+plus a repeated filing-style sentence built in `bench.py` (about 600 input
+tokens), with a per-request nonce prefix by default so prefix-cache reuse does
+not flatter the result. It is not a real filing. The endpoint under test is
+supplied by the operator with `--base-url` and must speak the OpenAI-compatible
+streaming completions API; the model weights are served by that endpoint and
+are not in this repository. `results.json` holds historical runs recorded on
+an Apple M5 laptop through Ollama, including one superseded entry that reused
+an identical prompt. Those numbers describe that machine and those runs only.
+A new run appends its label, model, GPU name, hourly price and per-level
+metrics to `results.json`; record the date, hardware and price paid alongside
+any result you publish, because the harness does not stamp them itself.
+
+## Error handling
+
+- A non-200 response is counted as an error with its HTTP status, and any
+  network, timeout or stream-parsing exception is counted as an error with its
+  exception type. Errors are never silently dropped: each level reports
+  `requests` and `errors`, with a 600 second per-request timeout.
+- Latency and time-to-first-token percentiles are computed over successful
+  requests only, so read them together with the error count. A level with many
+  errors can show deceptively good latency.
+- Output tokens come from the stream usage block when the server sends one,
+  and fall back to counting streamed text chunks when it does not. The two are
+  not identical measures, so compare runs from servers with the same usage
+  behaviour.
+- Percentiles of an empty sample and cost at zero throughput return NaN rather
+  than a fabricated number. Cost is reported as `n/a` when no hourly price is
+  supplied, for owned hardware.
+- Warmup requests run before timing and their failures are not counted, so
+  check the endpoint is actually serving before trusting a level.
+- Results are appended to `results.json`, creating it if missing. A corrupt
+  existing file raises instead of being overwritten.
+
+## Error analysis and limitations
+
+- In the recorded laptop runs, throughput was flat within about 5% from
+  concurrency 1 to 32 in both configurations, so latency grew with queue
+  length: 8 concurrent requests took about 8 times the single-request latency,
+  and p95 latency at concurrency 32 reached 90.84 s in the default
+  configuration. That is queueing on one small machine, not a serving-stack
+  limit.
+- Run-to-run variance was large: concurrency-1 throughput of 16.9 versus
+  23.1 tokens/s and time to first token of 0.96 s versus 0.14 s between two
+  runs with the same prompts. Thermal state and background load were not
+  controlled, so that gap cannot be read as an effect of
+  `OLLAMA_NUM_PARALLEL=4`, whose effect was also not verified from server logs.
+- The superseded first entry shows the main measurement trap: an identical
+  prompt every request reused the prefix cache and produced a 0.04 s time to
+  first token. Unique prompts are now the default; `--same-prompt` restores the
+  old behaviour for cache studies.
+- Requests stopped early at about 48 output tokens against a 128 token cap, so
+  throughput reflects short generations. One synthetic prompt shape, greedy
+  decoding, a single run per setting and no variable prompt lengths mean this
+  is not a production traffic model.
+- No answer-quality comparison was run, so the bf16 versus 4-bit AWQ speed
+  comparison this harness is built for is not yet supported by committed
+  results. vLLM, any NVIDIA GPU, continuous batching and long contexts are not
+  measured. Cost per million tokens uses only the supplied hourly price and
+  measured throughput, with no utilisation or idle time included.
+
+## Run and test
+
+Follow "Run" above against a serving endpoint, or the Apple Silicon variant.
+The harness tests need no GPU, because `mock_server.py` is a tiny fake
+streaming server used only as a test fixture:
+
+```bash
+python -m pip install -r requirements.txt
+python -m pytest -q
+```
+
+The tests cover percentile interpolation, the cost formula, a full level
+against the mock server, and error counting against an unreachable endpoint.
+Continuous integration runs the same tests plus a compile check; it does not
+run a model.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).

@@ -30,3 +30,8 @@ def test_run_level_against_mock():
 def test_counts_errors_not_drops():
     r = asyncio.run(run_level("http://127.0.0.1:9", "m", 2, 4, 5, 0))
     assert r["errors"] == 4
+
+def test_percentile_endpoints_and_cost_guard():
+    assert percentile([3, 1, 2], 0) == 1
+    assert percentile([3, 1, 2], 100) == 3
+    assert math.isnan(cost_per_million_tokens(2.0, -10))
